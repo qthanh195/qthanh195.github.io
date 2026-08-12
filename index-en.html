@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lưu Quang Thành — Vision &amp; Robot Portfolio</title>
+<style>
+  :root{
+    --bg:#f7f8fa;
+    --bg-alt:#ffffff;
+    --text:#1a1d23;
+    --text-mute:#5b6270;
+    --border:#e3e6ea;
+    --accent:#2563eb;
+    --accent-soft:#eaf1ff;
+    --badge-done-bg:#e7f7ee; --badge-done-fg:#0f7a41;
+    --badge-progress-bg:#fff4e0; --badge-progress-fg:#a15c00;
+    --badge-demo-bg:#eef0ff; --badge-demo-fg:#3f3fbf;
+    --shadow: 0 1px 2px rgba(20,20,30,.04), 0 4px 16px rgba(20,20,30,.06);
+    --radius: 14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#12141a;
+      --bg-alt:#1a1d24;
+      --text:#eef0f3;
+      --text-mute:#9aa1ad;
+      --border:#2a2e37;
+      --accent:#5b8dff;
+      --accent-soft:#1c2740;
+      --badge-done-bg:#123a25; --badge-done-fg:#5fd996;
+      --badge-progress-bg:#3a2a0d; --badge-progress-fg:#f0b64d;
+      --badge-demo-bg:#232a4d; --badge-demo-fg:#a9b3ff;
+      --shadow: 0 1px 2px rgba(0,0,0,.3), 0 4px 20px rgba(0,0,0,.4);
+    }
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--accent); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  img,video{max-width:100%; display:block; border-radius:10px;}
+  .wrap{max-width:1080px; margin:0 auto; padding:0 20px;}
+
+  /* Header */
+  header.hero{
+    padding:56px 0 40px;
+    border-bottom:1px solid var(--border);
+    background:linear-gradient(180deg, var(--accent-soft), transparent 70%);
+  }
+  .hero h1{font-size:clamp(28px,5vw,40px); margin:0 0 6px;}
+  .hero .role{color:var(--accent); font-weight:600; font-size:18px; margin-bottom:14px;}
+  .hero p.summary{max-width:680px; color:var(--text-mute); font-size:16px;}
+  .contact-row{display:flex; flex-wrap:wrap; gap:14px 22px; margin-top:18px; font-size:14.5px;}
+  .contact-row span{color:var(--text-mute);}
+  .contact-row a{font-weight:500;}
+
+  .lang-switch{text-align:right; font-size:13px; margin-bottom:12px;}
+  .lang-switch a{font-weight:600;}
+
+  /* Sticky nav */
+  nav.tabs{
+    position:sticky; top:0; z-index:10;
+    background:var(--bg); border-bottom:1px solid var(--border);
+    overflow-x:auto; white-space:nowrap;
+    -ms-overflow-style:none; scrollbar-width:none;
+  }
+  nav.tabs::-webkit-scrollbar{display:none;}
+  nav.tabs .wrap{display:flex; gap:6px; padding:10px 20px;}
+  nav.tabs a{
+    flex:0 0 auto;
+    padding:7px 14px;
+    border-radius:999px;
+    font-size:13.5px;
+    font-weight:500;
+    color:var(--text-mute);
+    border:1px solid var(--border);
+  }
+  nav.tabs a:hover{color:var(--text); text-decoration:none; border-color:var(--accent);}
+
+  main{padding:44px 0 80px;}
+
+  section.project{
+    background:var(--bg-alt);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+    padding:28px;
+    margin-bottom:32px;
+    scroll-margin-top:64px;
+  }
+  section.project.bonus{border-style:dashed;}
+  .project-head{display:flex; flex-wrap:wrap; align-items:baseline; gap:10px 14px; margin-bottom:4px;}
+  .project-head h2{font-size:22px; margin:0;}
+  .project-head .company{color:var(--text-mute); font-size:14.5px; font-weight:500;}
+  .badge{
+    display:inline-block; padding:3px 11px; border-radius:999px;
+    font-size:12.5px; font-weight:600; letter-spacing:.2px;
+  }
+  .badge.done{background:var(--badge-done-bg); color:var(--badge-done-fg);}
+  .badge.progress{background:var(--badge-progress-bg); color:var(--badge-progress-fg);}
+  .badge.demo{background:var(--badge-demo-bg); color:var(--badge-demo-fg);}
+
+  .kv{margin-top:16px; display:grid; grid-template-columns:110px 1fr; gap:8px 16px; font-size:14.5px;}
+  .kv dt{color:var(--text-mute); font-weight:600;}
+  .kv dd{margin:0;}
+
+  .media-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill, minmax(220px,1fr));
+    gap:10px;
+    margin-top:20px;
+  }
+  .media-grid figure{margin:0;}
+  .media-grid img{width:100%; height:160px; object-fit:cover; border:1px solid var(--border); cursor:zoom-in;}
+  .media-grid figcaption{font-size:12px; color:var(--text-mute); margin-top:5px;}
+  video{width:100%; border:1px solid var(--border); background:#000;}
+  .video-row{display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:16px; margin-top:20px;}
+  .video-block figcaption{font-size:12.5px; color:var(--text-mute); margin-top:6px; text-align:center;}
+
+  .bonus-tag{font-size:12px; color:var(--text-mute); font-style:italic; margin-top:14px;}
+
+  .placeholder-card{
+    display:flex; align-items:center; justify-content:center;
+    height:120px; border-radius:10px;
+    background:repeating-linear-gradient(135deg, var(--accent-soft), var(--accent-soft) 10px, transparent 10px, transparent 20px);
+    color:var(--text-mute); font-size:13.5px; margin-top:18px; text-align:center; padding:10px;
+  }
+
+  h3.section-title{
+    font-size:14px; text-transform:uppercase; letter-spacing:.6px;
+    color:var(--text-mute); margin:26px 0 0;
+  }
+
+  footer{
+    border-top:1px solid var(--border);
+    padding:32px 0 60px;
+    text-align:center;
+    color:var(--text-mute);
+    font-size:13.5px;
+  }
+
+  /* Lightbox */
+  #lightbox{
+    position:fixed; inset:0; background:rgba(0,0,0,.85);
+    display:none; align-items:center; justify-content:center;
+    padding:24px; z-index:100;
+  }
+  #lightbox.open{display:flex;}
+  #lightbox img{max-height:92vh; border-radius:8px;}
+
+  @media (max-width:600px){
+    section.project{padding:20px;}
+    .kv{grid-template-columns:95px 1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="lang-switch"><a href="index.html">🇻🇳 Vietnamese version</a></div>
+    <h1>Lưu Quang Thành</h1>
+    <div class="role">Automation Engineer — Machine Vision &amp; Robotics</div>
+    <p class="summary">3 years of experience building machine vision systems (OpenCV, YOLO) and programming industrial robots (ABB, Fanuc, Kawasaki, Jaka) for manufacturers in food &amp; beverage, pharmaceuticals, chemicals, and footwear. This page compiles real photos and videos from deployed projects.</p>
+    <div class="contact-row">
+      <span>📍 Thu Duc, Ho Chi Minh City, Vietnam</span>
+      <span>📞 +84 865 432 909</span>
+      <a href="mailto:luuquangthanh195@gmail.com">✉️ luuquangthanh195@gmail.com</a>
+      <a href="https://github.com/qthanh195" target="_blank" rel="noopener">🔗 github.com/qthanh195</a>
+    </div>
+  </div>
+</header>
+
+<nav class="tabs">
+  <div class="wrap">
+    <a href="#apillis">Apillis</a>
+    <a href="#cans">Cans Packing</a>
+    <a href="#label">Label Inspection</a>
+    <a href="#vial">Vial Inspection</a>
+    <a href="#welding">Welding Robot</a>
+    <a href="#shoe">Shoe Inspection</a>
+    <a href="#burgerbot">BurgerBot</a>
+    <a href="#washer">Washer Inspection</a>
+    <a href="#yumi">Yumi Coffee</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="project" id="apillis">
+    <div class="project-head">
+      <h2>Apillis Part Inspection</h2>
+      <span class="company">Client: Apillis</span>
+      <span class="badge done">Delivered</span>
+    </div>
+    <dl class="kv">
+      <dt>Role</dt><dd>Project lead, working directly with Apillis's engineering team</dd>
+      <dt>Description</dt><dd>Machine vision system for measuring and inspecting metal mesh panel dimensions against customer-supplied drawings and engineering tolerances.</dd>
+      <dt>Result</dt><dd>Met the customer's tolerance requirements and went into real-world use; this project led to a direct working relationship with Apillis's engineering team, which continues on the current vision-robot project.</dd>
+    </dl>
+    <div class="video-row">
+      <div class="video-block">
+        <video controls preload="metadata" poster="assets/apillis/poster.jpg">
+          <source src="assets/apillis/clip.mp4" type="video/mp4">
+        </video>
+        <figcaption>Automated measurement software — Measure / Pass cycle</figcaption>
+      </div>
+    </div>
+    <div class="media-grid">
+      <figure><img src="assets/apillis/01-cad-design.png" alt="CAD design of the camera enclosure" loading="lazy"><figcaption>Mechanical design of the imaging enclosure (CAD)</figcaption></figure>
+      <figure><img src="assets/apillis/02-measurement-points.png" alt="Measurement points on the image" loading="lazy"><figcaption>Identifying measurement points on the image</figcaption></figure>
+      <figure><img src="assets/apillis/03-software-ui.png" alt="Measurement software interface" loading="lazy"><figcaption>Dimensional measurement software interface</figcaption></figure>
+      <figure><img src="assets/apillis/04-accuracy-chart.png" alt="Accuracy comparison chart" loading="lazy"><figcaption>Accuracy comparison: vision system vs. calipers</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="project" id="cans">
+    <div class="project-head">
+      <h2>Cans Packing Inspection</h2>
+      <span class="company">Factory: Nihon Canpack</span>
+      <span class="badge done">In production</span>
+    </div>
+    <dl class="kv">
+      <dt>Role</dt><dd>Project lead — requirements gathering, solution design, and on-site deployment</dd>
+      <dt>Description</dt><dd>Machine vision system combined with AI (YOLO) for inspecting soft drink can packaging quality directly on a high-speed production line.</dd>
+      <dt>Result</dt><dd>Accepted by the customer; the system runs stably in production and meets industrial quality-inspection standards.</dd>
+    </dl>
+    <div class="video-row">
+      <div class="video-block">
+        <video controls preload="metadata" poster="assets/cans/poster.jpg">
+          <source src="assets/cans/clip.mp4" type="video/mp4">
+        </video>
+        <figcaption>Real-time can detection using YOLO</figcaption>
+      </div>
+    </div>
+    <div class="media-grid">
+      <figure><img src="assets/cans/01-ng-detection.jpg" alt="Defective can detection" loading="lazy"><figcaption>Defect (NG) detection result — 0.96 confidence</figcaption></figure>
+      <figure><img src="assets/cans/02-software-ui.png" alt="Can inspection software interface" loading="lazy"><figcaption>In-house GE VISION software interface</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="project" id="label">
+    <div class="project-head">
+      <h2>Label Inspection</h2>
+      <span class="company">Factory: Vedan</span>
+      <span class="badge progress">In deployment</span>
+    </div>
+    <dl class="kv">
+      <dt>Role</dt><dd>Project lead</dd>
+      <dt>Description</dt><dd>Vision + AI system for detecting and classifying hundreds of different starch product labels/packaging, plus a product data management module (product codes, weights, detection thresholds).</dd>
+      <dt>Result</dt><dd>Accurately classifies a large, diverse set of label types and resolves the misclassification/missed-detection issues of the previous camera system; the factory is now scheduling the official installation.</dd>
+    </dl>
+    <div class="video-row">
+      <div class="video-block">
+        <video controls preload="metadata" poster="assets/label/poster.jpg">
+          <source src="assets/label/clip.mp4" type="video/mp4">
+        </video>
+        <figcaption>Label recognition system running live on the production line</figcaption>
+      </div>
+    </div>
+    <div class="media-grid">
+      <figure><img src="assets/label/01-flowchart.png" alt="Algorithm flow diagram" loading="lazy"><figcaption>Processing flow: camera → OCR → classification → robot</figcaption></figure>
+      <figure><img src="assets/label/02-pallet-config.jpg" alt="Product pallet configuration" loading="lazy"><figcaption>Pallet configuration &amp; AI detection threshold module</figcaption></figure>
+      <figure><img src="assets/label/03-live-detection.jpg" alt="Real-time label recognition" loading="lazy"><figcaption>Real-time label recognition (OCR + AI)</figcaption></figure>
+      <figure><img src="assets/label/04-product-detail.jpg" alt="Product configuration detail" loading="lazy"><figcaption>Configuration detail for a single product code</figcaption></figure>
+      <figure><img src="assets/label/05-product-database.jpg" alt="Product database" loading="lazy"><figcaption>Database managing hundreds of product codes</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="project" id="vial">
+    <div class="project-head">
+      <h2>Demo Vial Inspection</h2>
+      <span class="company">Factory: StellaPharm</span>
+      <span class="badge demo">Demo stage</span>
+    </div>
+    <dl class="kv">
+      <dt>Role</dt><dd>Project lead</dd>
+      <dt>Description</dt><dd>Machine vision system for inspecting empty vial defects (cracks, chips, deformation) and detecting foreign particles in liquid, meeting the pharmaceutical industry's strict standards.</dd>
+      <dt>Result</dt><dd>The customer assessed the demo as meeting technical requirements and is now considering full deployment.</dd>
+    </dl>
+    <div class="video-row">
+      <div class="video-block">
+        <video controls preload="metadata" poster="assets/vial/poster.jpg">
+          <source src="assets/vial/clip.mp4" type="video/mp4">
+        </video>
+        <figcaption>Real-time image processing for foreign-particle detection in vials</figcaption>
+      </div>
+    </div>
+    <div class="media-grid">
+      <figure><img src="assets/vial/01-dashboard.png" alt="Vial inspection dashboard" loading="lazy"><figcaption>OK/NG monitoring dashboard</figcaption></figure>
+      <figure><img src="assets/vial/02-debug-pipeline.png" alt="Image processing pipeline" loading="lazy"><figcaption>Image processing pipeline — background subtraction, particle detection</figcaption></figure>
+      <figure><img src="assets/vial/03-ng-result.png" alt="NG result" loading="lazy"><figcaption>Defect detection result on a real vial</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="project" id="welding">
+    <div class="project-head">
+      <h2>Demo Welding by Robot</h2>
+      <span class="badge demo">Demo stage</span>
+    </div>
+    <dl class="kv">
+      <dt>Role</dt><dd>Project lead</dd>
+      <dt>Description</dt><dd>Developed a vision algorithm to detect weld seams and extract their coordinates from images; programmed a Kawasaki robot to track the detected seam in real time.</dd>
+      <dt>Result</dt><dd>The robot accurately tracked the seam detected by the vision system, validating the feasibility of the solution.</dd>
+    </dl>
+    <div class="video-row">
+      <div class="video-block">
+        <video controls preload="metadata" poster="assets/welding/poster-sim.jpg">
+          <source src="assets/welding/clip-sim.mp4" type="video/mp4">
+        </video>
+        <figcaption>Robot trajectory simulation in RobotStudio</figcaption>
+      </div>
+      <div class="video-block">
+        <video controls preload="metadata" poster="assets/welding/poster-real.jpg">
+          <source src="assets/welding/clip-real.mp4" type="video/mp4">
+        </video>
+        <figcaption>Kawasaki robot tracking a real weld seam</figcaption>
+      </div>
+    </div>
+    <div class="media-grid">
+      <figure><img src="assets/welding/01-seam-detection.png" alt="3D weld seam detection" loading="lazy"><figcaption>Extracting 3D seam coordinates from the vision system</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="project" id="shoe">
+    <div class="project-head">
+      <h2>Shoe Inspection</h2>
+      <span class="badge demo">Demo stage</span>
+    </div>
+    <dl class="kv">
+      <dt>Role</dt><dd>Contributed to vision system development</dd>
+      <dt>Description</dt><dd>Built a vision algorithm to inspect shoe sole dimensions, locate soles, and send coordinates for a Jaka robot to pick them.</dd>
+    </dl>
+    <div class="video-row">
+      <div class="video-block">
+        <video controls preload="metadata" poster="assets/shoe/poster.jpg">
+          <source src="assets/shoe/clip.mp4" type="video/mp4">
+        </video>
+        <figcaption>Jaka robot picking shoe soles using coordinates from the vision system</figcaption>
+      </div>
+    </div>
+    <div class="media-grid">
+      <figure><img src="assets/shoe/01-robot-onsite.jpg" alt="Robot installed at the factory" loading="lazy"><figcaption>System installed on-site at the factory</figcaption></figure>
+      <figure><img src="assets/shoe/02-code-dev.jpg" alt="Algorithm development and robot control" loading="lazy"><figcaption>OpenCV algorithm development &amp; robot control</figcaption></figure>
+      <figure><img src="assets/shoe/03-factory-context.jpg" alt="Factory installation context" loading="lazy"><figcaption>Deployment context inside the factory</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="project" id="burgerbot">
+    <div class="project-head">
+      <h2>BurgerBot</h2>
+      <span class="badge done">Deployed</span>
+    </div>
+    <dl class="kv">
+      <dt>Role</dt><dd>Contributed to robot programming and the control interface</dd>
+      <dt>Description</dt><dd>Programmed an ABB Delta robot and designed the HMI for an automated burger-making system.</dd>
+    </dl>
+    <div class="placeholder-card">Supporting photos/video coming soon</div>
+  </section>
+
+  <h3 class="section-title">Additional Projects</h3>
+
+  <section class="project bonus" id="washer">
+    <div class="project-head">
+      <h2>Washer Inspection</h2>
+      <span class="badge demo">Additional project</span>
+    </div>
+    <dl class="kv">
+      <dt>Description</dt><dd>Machine vision system for inspecting washer dimensions/defects — integrating camera, purpose-built lighting, and a part-positioning fixture.</dd>
+    </dl>
+    <p class="bonus-tag">* Another project demonstrating experience designing custom camera and lighting setups.</p>
+    <div class="video-row">
+      <div class="video-block">
+        <video controls preload="metadata" poster="assets/washer/poster.jpg">
+          <source src="assets/washer/clip.mp4" type="video/mp4">
+        </video>
+        <figcaption>Washer inspection machine — running in production</figcaption>
+      </div>
+    </div>
+    <div class="media-grid">
+      <figure><img src="assets/washer/01-machine-overview.jpg" alt="Inspection machine overview" loading="lazy"><figcaption>Inspection machine overview</figcaption></figure>
+      <figure><img src="assets/washer/02-camera-setup.jpg" alt="Camera and lighting layout" loading="lazy"><figcaption>Camera &amp; lighting layout inside the imaging chamber</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="project bonus" id="yumi">
+    <div class="project-head">
+      <h2>Yumi Coffee</h2>
+      <span class="badge demo">Additional project</span>
+    </div>
+    <dl class="kv">
+      <dt>Description</dt><dd>Demo of a dual-arm ABB YuMi robot automatically brewing coffee (picking up capsules, operating the coffee machine) — demonstrating multi-task robot programming and dexterous manipulation.</dd>
+    </dl>
+    <p class="bonus-tag">* Demo showcasing dual-arm robot programming and dexterous multi-task manipulation.</p>
+    <div class="video-row">
+      <div class="video-block">
+        <video controls preload="metadata" poster="assets/yumi/poster.jpg">
+          <source src="assets/yumi/clip.mp4" type="video/mp4">
+        </video>
+        <figcaption>ABB YuMi brewing coffee automatically</figcaption>
+      </div>
+    </div>
+    <div class="media-grid">
+      <figure><img src="assets/yumi/01-yumi-robot.jpg" alt="ABB YuMi robot" loading="lazy"><figcaption>ABB YuMi robot at the demo station</figcaption></figure>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Lưu Quang Thành — Automation Engineer (Vision &amp; Robot) · luuquangthanh195@gmail.com · +84 865 432 909
+</footer>
+
+<div id="lightbox" onclick="this.classList.remove('open')">
+  <img id="lightbox-img" src="" alt="">
+</div>
+
+<script>
+  document.querySelectorAll('.media-grid img').forEach(function(img){
+    img.addEventListener('click', function(){
+      var lb = document.getElementById('lightbox');
+      document.getElementById('lightbox-img').src = img.src;
+      lb.classList.add('open');
+    });
+  });
+</script>
+
+</body>
+</html>
